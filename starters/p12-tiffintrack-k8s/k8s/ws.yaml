@@ -1,0 +1,36 @@
+# The WebSocket server: a Deployment and a Service. It never opens MongoDB: it reads Redis and
+# asks the API for order snapshots. Fill in every TODO(task 9).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ws
+spec:
+  replicas: 1 # TODO(task 22): remove this line: the autoscaler sets the number of pods
+  selector:
+    matchLabels: # TODO(task 9): the label that picks this Deployment's pods (app: ws)
+  template:
+    metadata:
+      labels: # TODO(task 9): the same label
+    spec:
+      containers:
+        - name: ws
+          image: # TODO(task 9): your WebSocket image and its version tag
+          ports:
+            - containerPort: # TODO(task 9): the port the WebSocket server listens on
+          env: # TODO(task 9): REDIS_URL and API_URL, with Service names as host names, and
+          #   WS_PORT with the value "3001": Kubernetes gives every pod WS_PORT=tcp://<ip>:3001
+          #   for the Service ws, and the server cannot listen on that.
+          # TODO(task 11): envFrom the ConfigMap, and REDIS_URL from the Secret with secretKeyRef.
+          # TODO(task 21): tcpSocket probes on the WebSocket port: startup, readiness and liveness.
+          # TODO(task 22): resources: CPU and memory requests and limits.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ws
+spec:
+  type: ClusterIP
+  selector: # TODO(task 9): the WebSocket pods' label
+  ports:
+    - port: # TODO(task 9): the port the Ingress calls
+      targetPort: # TODO(task 9): the container's port

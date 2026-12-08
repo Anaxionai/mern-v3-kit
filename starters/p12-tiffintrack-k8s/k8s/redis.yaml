@@ -1,0 +1,37 @@
+# Redis for TiffinTrack: the duplicate check, the latest points and pub/sub.
+# Fill in every TODO(task 9), then: kubectl apply -f k8s/
+# TODO(task 20): turn the Deployment into a StatefulSet with its own volume, as for MongoDB.
+apiVersion: apps/v1
+kind: Deployment # TODO(task 20): StatefulSet
+metadata:
+  name: redis
+spec:
+  # TODO(task 20): serviceName: the headless Service below.
+  replicas: 1
+  selector:
+    matchLabels: # TODO(task 9): the label that picks this pod (app: redis)
+  template:
+    metadata:
+      labels: # TODO(task 9): the same label
+    spec:
+      containers:
+        - name: redis
+          image: # TODO(task 9): the redis 8 alpine tag in the kit's VERSIONS.md
+          ports:
+            - containerPort: # TODO(task 9): the port Redis listens on
+          # TODO(task 11): env REDIS_PASSWORD from the Secret tiffintrack-secrets (secretKeyRef),
+          #   and args that start redis-server with --requirepass $(REDIS_PASSWORD).
+          # TODO(task 20): --appendonly yes in the args, and volumeMounts: the volume data at /data.
+          # TODO(task 22): resources: CPU and memory requests and limits.
+  # TODO(task 20): volumeClaimTemplates: one claim named data, 256Mi, ReadWriteOnce.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+spec:
+  # TODO(task 20): clusterIP: None, which makes this Service headless.
+  selector: # TODO(task 9): the Redis pod's label
+  ports:
+    - port: # TODO(task 9): the port other pods call
+      targetPort: # TODO(task 9): the container's port

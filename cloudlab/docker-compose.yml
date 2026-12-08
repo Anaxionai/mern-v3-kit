@@ -1,0 +1,215 @@
+# MERN-V3 cloud lab: local stand-ins for the databases and clouds the course uses.
+#
+# Run these in Git Bash, in this folder (~/mern-v3-kit/cloudlab).
+# Start one profile (wait until every service is healthy):
+#   docker compose --profile mongo up -d --wait
+# Stop it, keeping its data:
+#   docker compose --profile mongo down
+# Stop it and delete its data:
+#   docker compose --profile mongo down -v
+#
+# Profiles: mongo, core, sql, aws, azure, gcp, drill. README.md has the ports and connection strings.
+# Nothing here listens on 3000, 5173 or 4200: those ports are for your own apps.
+
+name: jslab
+
+services:
+  # --------------------------------------------------------- mongo, core ---
+
+  # MongoDB 8.0 as a one-node replica set called rs0.
+  # A replica set is what lets MongoDB run transactions and change streams.
+  mongo:
+    image: mongo:8.0.38
+    profiles: ["mongo", "core"]
+    # --wiredTigerCacheSizeGB 0.5 keeps MongoDB's memory cache small for an 8 GB laptop.
+    command: ["--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.5"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    # The health check also starts the replica set the first time, so there is nothing to do by hand.
+    # rs.status() fails until the set exists; then rs.initiate() makes it, with this one member.
+    # The member is called localhost:27017, so a program on your laptop finds it through the
+    # published port. The check passes once this node is the primary (it can take writes).
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "try { rs.status() } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'localhost:27017' }] }) }; quit(db.hello().isWritablePrimary ? 0 : 1)"
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+
+  # Mailpit: catches every email your app sends (SMTP 1025); read them at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    profiles: ["mongo", "core"]
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"      # accept any SMTP user name and password
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"  # allow that login without TLS (local only)
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Redis 8: cache, rate limits, BullMQ queues and pub/sub.
+  # BullMQ needs maxmemory-policy noeviction: Redis must never drop a queued job to save memory.
+  redis:
+    image: redis:8.12.0-alpine
+    profiles: ["core"]
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # ----------------------------------------------------------------- sql ---
+
+  # PostgreSQL 16 with the pgvector extension installed (you switch it on per database).
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16
+    profiles: ["sql"]
+    environment:
+      POSTGRES_USER: railseat
+      POSTGRES_PASSWORD: railseat
+      POSTGRES_DB: railseat
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    # -h 127.0.0.1 asks over TCP: on the first start, PostgreSQL runs a short set-up server on its
+    # socket only, then restarts. A socket check would call it healthy during that set-up.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U railseat -d railseat"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # ----------------------------------------------------------------- aws ---
+
+  # Floci: a local AWS (S3, SQS, Lambda, IAM, STS, Budgets and more) on http://localhost:4566.
+  floci:
+    image: floci/floci:2.5.0
+    profiles: ["aws"]
+    environment:
+      FLOCI_DEFAULT_REGION: ap-south-1
+      FLOCI_STORAGE_MODE: hybrid                               # keep buckets and queues across restarts
+      FLOCI_SERVICES_LAMBDA_WARM_POOL_MAX_TOTAL: "2"           # at most 2 idle Lambda containers (saves RAM)
+      FLOCI_SERVICES_LAMBDA_CONTAINER_IDLE_TIMEOUT_SECONDS: "120"
+    ports:
+      - "4566:4566"
+    volumes:
+      - floci-data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock   # Lambda runs each function in its own container
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh"]   # the image's own check: Floci answers on 4566
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  # --------------------------------------------------------------- azure ---
+
+  # Azurite: Azure Blob (10000), Queue (10001) and Table (10002) storage.
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.38.0
+    profiles: ["azure"]
+    command:
+      - azurite
+      - --blobHost=0.0.0.0
+      - --queueHost=0.0.0.0
+      - --tableHost=0.0.0.0
+      - --location=/data
+      - --skipApiVersionCheck   # accept requests from newer Azure SDK versions
+      - --loose                 # ignore headers that Azurite does not support
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+    volumes:
+      - azurite-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10000 && nc -z 127.0.0.1 10001 && nc -z 127.0.0.1 10002"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # ----------------------------------------------------------------- gcp ---
+
+  # fake-gcs-server: the Google Cloud Storage JSON API on http://localhost:4443.
+  gcs:
+    image: fsouza/fake-gcs-server:1.56.1
+    profiles: ["gcp"]
+    # -public-host: signed-URL uploads only match this host. -external-url: the address in upload links.
+    command: ["-scheme", "http", "-port", "4443", "-public-host", "localhost:4443", "-external-url", "http://localhost:4443"]
+    ports:
+      - "4443:4443"
+    volumes:
+      - gcs-data:/storage
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:4443/storage/v1/b"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  # Pub/Sub emulator from the Google Cloud CLI image, on port 8085.
+  pubsub:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:594.0.1-emulators
+    profiles: ["gcp"]
+    command:
+      - gcloud
+      - beta
+      - emulators
+      - pubsub
+      - start
+      - --project=mern-local
+      - --host-port=0.0.0.0:8085
+    ports:
+      - "8085:8085"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8085"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  # --------------------------------------------------------------- drill ---
+
+  # Toxiproxy: puts faults (delay, cut, slow network) between your app and the core databases.
+  # API on 8474; proxies from toxiproxy.json: localhost:17017 -> mongo, localhost:16379 -> redis.
+  # Start it with core: docker compose --profile core --profile drill up -d --wait
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.13.0
+    profiles: ["drill"]
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    ports:
+      - "8474:8474"
+      - "17017:17017"
+      - "16379:16379"
+    volumes:
+      - ./toxiproxy.json:/config/toxiproxy.json:ro
+    healthcheck:
+      test: ["CMD", "/toxiproxy-cli", "list"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  mongo-data:
+  mongo-config:
+  redis-data:
+  postgres-data:
+  floci-data:
+  azurite-data:
+  gcs-data:

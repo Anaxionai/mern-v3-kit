@@ -1,0 +1,16 @@
+# The worker only (task 12): docker compose up --build worker
+# The API and the web app run on your laptop; the clouds run in the kit's lab.
+name: reelpipe
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: worker/Dockerfile
+    env_file: .env
+    # TODO(task 12): environment AWS_ENDPOINT_URL and extra_hosts, as the kit's
+    #   cloudlab/aws/README.md shows for a container ("From inside a container").
+    # TODO(task 22): environment SLOW_SECONDS: ${SLOW_SECONDS:-0}, and stop_grace_period: 30s.
+    # TODO(task 24): environment STORAGE: ${STORAGE:-s3}, and the Azurite connection
+    #   string with 127.0.0.1 changed to host.docker.internal.
+    # TODO(task 25): environment QUEUE: ${QUEUE:-sqs}, MAX_ATTEMPTS: ${MAX_ATTEMPTS:-3}, and
+    #   STORAGE_EMULATOR_HOST and PUBSUB_EMULATOR_HOST at host.docker.internal (4443 and 8085).

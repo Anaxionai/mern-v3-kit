@@ -1,0 +1,12 @@
+# The plain settings every program reads (task 11). Until task 11 this file holds only comments.
+# TODO(task 11): uncomment from "# apiVersion" to the end (Ctrl+/), then fill in every TODO.
+# No password goes here: the Redis password and REDIS_URL live in the Secret tiffintrack-secrets.
+#
+# apiVersion: v1
+# kind: ConfigMap
+# metadata:
+#   name: tiffintrack-config
+# data:
+#   MONGODB_URI: # TODO(task 11): the MongoDB address from task 9 (directConnection=true)
+#   API_URL: # TODO(task 11): the API's address inside the cluster
+#   LOG_LEVEL: # TODO(task 11): info

@@ -1,0 +1,44 @@
+# Shortly's stack: docker compose up -d --build --wait
+#
+# The project name gives the container names shortly-api-1, shortly-mongo-1,
+# shortly-redis-1 and (task 22) shortly-worker-1. P11, P13 and the mentor's
+# incident drill rely on these names: keep the project name and the service names.
+#
+# An outline: write each TODO with the steps of tasks 11, 12 and 22.
+name: shortly
+
+services:
+  mongo:
+    # The MongoDB image from the kit's VERSIONS.md (the lab's, so it is on your laptop already).
+    image: mongo:8.0.38
+    # TODO(task 11): run it as the replica set rs0 that listens on every address
+    #   (command: --replSet rs0 --bind_ip_all).
+    # TODO(task 11): keep the data in the named volumes mongo-data (/data/db) and
+    #   mongo-config (/data/configdb).
+    # TODO(task 11): the lab's health check (kit cloudlab/docker-compose.yml), with the member
+    #   host 'mongo:27017', so other containers reach it by its service name.
+
+  redis:
+    # The Redis image from VERSIONS.md (the lab's).
+    image: redis:8.12.0-alpine
+    # TODO(task 11): start redis-server with --appendonly yes and --maxmemory-policy noeviction
+    #   (BullMQ needs it), keep its data in the named volume redis-data (/data), and a health
+    #   check with redis-cli ping.
+
+  api:
+    build: .
+    # TODO(task 11): publish container port 3000 as 8080 on your laptop; set MONGODB_URI to
+    #   mongodb://mongo:27017/shortly?replicaSet=rs0 under environment; start only when mongo
+    #   and redis are healthy (depends_on with condition: service_healthy).
+    # TODO(task 11): init: true (an init process, so Node is not process 1 and a stop signal
+    #   reaches it), and a health check that requests http://localhost:3000/healthz with wget
+    #   (the alpine image has no curl), interval: 5s, start_period: 10s.
+    # TODO(task 12): env_file: .env, and REDIS_URL: redis://redis:6379 under environment.
+    #   Values under environment win over .env inside the stack.
+
+  # TODO(task 22): the service worker: built from the same Dockerfile, with
+  #   command: ["node", "src/worker.ts"] and the same init, env_file, environment and
+  #   depends_on as api.
+
+# TODO(task 11): declare the named volumes mongo-data, mongo-config and redis-data under a top-level
+#   volumes: key.

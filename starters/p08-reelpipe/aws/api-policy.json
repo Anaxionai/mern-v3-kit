@@ -1,0 +1,10 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "TODO(task 9): the one S3 action that signing an upload URL needs",
+      "Resource": "TODO(task 9): the ARN of the keys under uploads/ in reelpipe-uploads"
+    }
+  ]
+}

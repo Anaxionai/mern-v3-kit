@@ -1,0 +1,12 @@
+/*
+  The styles of mockup.html. Task 11 copies them into src/index.css for the
+  React app.
+
+  TODO(task 9): write the phone layout first, then the wider one:
+  - the header as a flexbox row that may wrap;
+  - main as a grid with one column (the phone layout);
+  - from a min-width media query, two columns: Scorecard on the left,
+    Commentary on the right;
+  - table wrappers that scroll sideways on a narrow screen;
+  - digits of the score that keep the same width as they change.
+*/

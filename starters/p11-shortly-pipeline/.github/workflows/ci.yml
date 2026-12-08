@@ -1,0 +1,96 @@
+# Shortly's pipeline (P11): a skeleton. You write every step.
+#
+# Keep two identical copies of this file:
+#   .github/workflows/shortly-ci.yml          at the repository root: GitHub and act run this one
+#   shortly/.github/workflows/ci.yml          in the task folder: AxReview reads this one
+# In every P11 task, point the paths and the working directory at that task's shortly/ folder.
+#
+# Each job ends with a step that fails on purpose ("TODO ... && exit 1"). Replace it with your
+# steps. A job with `if: false` is switched off until its task: then replace that line.
+name: shortly-ci
+
+on:
+  pull_request:
+    # TODO(task 9): a paths: filter with your shortly/ folder's path plus "/**",
+    #   and ".github/workflows/shortly-ci.yml".
+  push:
+    branches: [main]
+    # TODO(task 9): the same paths: filter as pull_request.
+  # TODO(task 14): add workflow_dispatch, with one input named tag: the image tag to deploy.
+
+defaults:
+  run:
+    # TODO(task 9): your shortly/ folder's path from the repository root. Step 1 of task 9 prints
+    #   it with `git rev-parse --show-prefix`. Every run step then starts in shortly/.
+    working-directory: CHANGE-ME/shortly
+
+jobs:
+  api:
+    # TODO(task 14): if: github.event_name != 'workflow_dispatch' (a manual run only deploys).
+    runs-on: ubuntu-latest
+    # TODO(task 9): a service redis (redis:8-alpine) with its port published as 6379:6379.
+    #   The tests need no MongoDB service: they start MongoDB in memory.
+    steps:
+      - uses: actions/checkout@v7
+      # TODO(task 9): actions/setup-node with node-version 26; actions/cache on
+      #   ~/.cache/mongodb-binaries BEFORE npm ci (a key that names the MongoDB version in
+      #   api/package.json); then, in api/ (working-directory on each step, or cd api &&):
+      #   npm ci, npm run lint, npm run typecheck and npm test.
+      - run: echo "TODO(task 9) write the API checks" && exit 1
+
+  e2e:
+    # TODO(task 14): the same if: as api.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # TODO(task 9): cp .env.example .env here and in web/; docker compose up -d --build --wait
+      #   (Compose's health check starts the MongoDB replica set); actions/setup-node with
+      #   node-version 26; then in web/: npm ci, npm run build,
+      #   npx playwright install --with-deps chromium and npm run e2e.
+      #   A last step with `if: always()` that runs docker compose down -v keeps act tidy.
+      - run: echo "TODO(task 9) write the end-to-end checks" && exit 1
+
+  image:
+    if: false  # TODO(task 10): delete this line when you write the job.
+    runs-on: ubuntu-latest
+    # TODO(task 10): run only after api and e2e pass (needs:), with the permissions from step 2,
+    #   and the env: value IMAGE_OWNER from step 4.
+    # TODO(task 14): the same if: as api.
+    steps:
+      - uses: actions/checkout@v7
+      # TODO(task 10): set VERSION (node -p on api/package.json) and IMAGE (lower case) in
+      #   $GITHUB_ENV; log in to ghcr.io with GITHUB_TOKEN; build the image with two tags.
+      #   Under act, the login needs a token in .secrets (task 10, Stuck?), on pull requests too.
+      # TODO(task 11): scan "$IMAGE:$VERSION" with Trivy (the image version is in VERSIONS.md),
+      #   failing on fixable CRITICAL findings, between the build and any push. Under act the
+      #   build uses your laptop's cached base image: run `docker pull node:26-alpine` first.
+      # TODO(task 10): on push events only, push the sha- tag, and the version tag only when
+      #   docker manifest inspect cannot find it.
+      - run: echo "TODO(task 10) write the image steps" && exit 1
+
+  infra:
+    if: false  # TODO(task 13): replace this line with a condition: pull requests only.
+    runs-on: ubuntu-latest
+    # TODO(task 13): permissions from step 3, a service floci on 4566:4566 (image version in
+    #   VERSIONS.md), and env: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY from the two secrets.
+    steps:
+      - uses: actions/checkout@v7
+      # TODO(task 13): set up OpenTofu (tofu_wrapper: false); run init, fmt -check, validate and
+      #   plan with tofu -chdir=infra, saving the plan as plan.txt (set -o pipefail first, or a
+      #   failed plan piped into tee still passes); post plan.txt on the pull
+      #   request, in a step that act skips (if: env.ACT != 'true').
+      - run: echo "TODO(task 13) write the infra steps" && exit 1
+
+  deploy-staging:
+    if: false  # TODO(task 14): replace this line with the condition in step 5.
+    runs-on: ubuntu-latest
+    # TODO(task 14): needs: image, and the permissions from step 6. The condition must hold
+    #   !cancelled(): a job whose needs were skipped (a manual run skips image) runs only when its
+    #   if: uses a status function. On a push it deploys only when needs.image.result is success.
+    steps:
+      - uses: actions/checkout@v7
+      # TODO(task 14): log in to GHCR, set IMAGE as in the image job, and set SHORTLY_IMAGE to the
+      #   tag input or the sha- tag; then .env from .env.example, docker compose pull,
+      #   docker compose up -d --no-build, and bash scripts/smoke.sh. On failure, print
+      #   docker compose logs --tail 50.
+      - run: echo "TODO(task 14) write the deploy steps" && exit 1

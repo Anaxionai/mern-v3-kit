@@ -1,0 +1,7 @@
+{
+  "BudgetName": "monthly-5-usd",
+  "BudgetLimit": {"Amount": "5", "Unit": "USD"},
+  "BudgetType": "COST",
+  "TimeUnit": "MONTHLY",
+  "CostTypes": {"IncludeCredit": false}
+}

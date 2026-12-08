@@ -1,0 +1,3 @@
+# Files Docker must not send into the build.
+# TODO(task 10): the four lines from step 1 of task 10: every node_modules folder,
+#   the .env file, the web app and the API's tests.
