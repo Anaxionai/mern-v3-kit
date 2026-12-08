@@ -1,0 +1,44 @@
+{
+  "name": "shortly-api",
+  "version": "0.0.0",
+  "description": "Shortly: a URL shortener API and its click worker (P7).",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/server.ts",
+    "start": "node --env-file-if-exists=.env src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "8.0.38",
+      "preferGlobalPath": true
+    }
+  },
+  "dependencies": {
+    "bullmq": "^6.7.10",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "ioredis": "^6.1.0",
+    "mongoose": "^9.13.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.10",
+    "@types/supertest": "^7.2.1",
+    "eslint": "^10.15.0",
+    "mongodb-memory-server": "^11.4.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

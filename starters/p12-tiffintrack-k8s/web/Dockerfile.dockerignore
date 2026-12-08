@@ -1,0 +1,8 @@
+# Docker reads this file (not tiffintrack/.dockerignore) for docker build -f web/Dockerfile .
+# Everything is left out except the web app and the socket client it imports.
+*
+!web
+!ws/src/client.ts
+web/node_modules
+web/dist
+web/.env

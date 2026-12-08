@@ -1,0 +1,10 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "TODO(task 21): only sqs:SendMessage on reelpipe-jobs, s3:ListBucket on the bucket, and get and put on status/* (one statement each)",
+      "Resource": "TODO(task 21)"
+    }
+  ]
+}

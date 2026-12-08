@@ -1,0 +1,21 @@
+# The rider simulator, TiffinTrack's worker: one pod that posts points to the API all day.
+# Nothing calls it, so it has no Service. Fill in every TODO(task 9).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sim
+spec:
+  replicas: 1
+  selector:
+    matchLabels: # TODO(task 9): the label that picks this pod (app: sim)
+  template:
+    metadata:
+      labels: # TODO(task 9): the same label
+    spec:
+      containers:
+        - name: sim
+          image: # TODO(task 9): your simulator image and its version tag
+          args: # TODO(task 9): the simulator's options: 50 riders for 86400 seconds
+          env: # TODO(task 9): API_URL, with the API's Service name
+          # TODO(task 11): envFrom the ConfigMap (the simulator needs no password).
+          # TODO(task 22): resources: CPU and memory requests and limits.

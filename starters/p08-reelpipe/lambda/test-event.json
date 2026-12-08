@@ -1,0 +1,21 @@
+{
+  "Records": [
+    {
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": { "name": "reelpipe-uploads" },
+        "object": {
+          "key": "uploads/0123456789abcdef0123456789abcdef",
+          "size": 1024
+        }
+      }
+    },
+    {
+      "eventName": "ObjectCreated:Put",
+      "s3": {
+        "bucket": { "name": "reelpipe-uploads" },
+        "object": { "key": "status/other+file.json", "size": 10 }
+      }
+    }
+  ]
+}

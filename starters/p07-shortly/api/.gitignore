@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+*.log
+.env
+# CPU profiles are large; task 24's evidence is the text you copy from them.
+profiles/*.cpuprofile

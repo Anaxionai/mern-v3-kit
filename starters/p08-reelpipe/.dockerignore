@@ -1,0 +1,6 @@
+# Kept out of the worker image, which builds from reelpipe/ (task 12).
+node_modules
+**/node_modules
+web
+lambda/dist
+.env

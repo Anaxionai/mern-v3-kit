@@ -1,0 +1,23 @@
+# Made when you run the kit's scripts, tests and starters inside the kit
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.angular/
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets and local settings: never commit them
+.env
+*.pem
+
+# The throwaway signing key that cloudlab/gcp/make-signing-key.mjs makes (fake, emulator only)
+cloudlab/gcp/.signing-key.json
+
+# Data files that the kit's generators write when you run them in the kit's own folders
+data/upi/statement.csv
+data/railseat/scale/
+data/railseat/big/

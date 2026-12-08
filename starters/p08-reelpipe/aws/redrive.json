@@ -1,0 +1,3 @@
+{
+  "RedrivePolicy": "TODO(task 14): a JSON string with deadLetterTargetArn (the DLQ's ARN) and maxReceiveCount \"3\""
+}

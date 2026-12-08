@@ -1,0 +1,22 @@
+# The order change-stream watcher: the API image once more, with WATCH_CHANGES=true, so exactly
+# one process publishes each status change (two api pods would publish it twice).
+# It answers no requests, so it has no Service. Fill in every TODO(task 9).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: watcher
+spec:
+  replicas: 1 # one watcher only
+  selector:
+    matchLabels: # TODO(task 9): the label that picks this pod (app: watcher)
+  template:
+    metadata:
+      labels: # TODO(task 9): the same label
+    spec:
+      containers:
+        - name: watcher
+          image: # TODO(task 9): the API's image and tag
+          env: # TODO(task 9): the API's settings, plus WATCH_CHANGES with the value "true"
+          # TODO(task 11): envFrom the ConfigMap and REDIS_URL from the Secret, as in api.yaml;
+          #   WATCH_CHANGES stays here (it is not a setting every program shares).
+          # TODO(task 22): resources: the same as the API's.

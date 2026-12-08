@@ -1,0 +1,15 @@
+{
+  "LambdaFunctionConfigurations": [
+    {
+      "LambdaFunctionArn": "arn:aws:lambda:ap-south-1:000000000000:function:reelpipe-on-upload",
+      "Events": ["TODO(task 21): every kind of object creation"],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            { "Name": "prefix", "Value": "TODO(task 21): only uploads" }
+          ]
+        }
+      }
+    }
+  ]
+}

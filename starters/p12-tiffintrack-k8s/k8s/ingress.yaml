@@ -1,0 +1,23 @@
+# One address for all of TiffinTrack (task 10): Traefik, k3d's ingress controller, sends each
+# request path to a Service. Until task 10 this file holds only comments.
+# TODO(task 10): uncomment from "# apiVersion" to the end (Ctrl+/), then fill in every TODO.
+#
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: tiffintrack
+# spec:
+#   ingressClassName: traefik
+#   rules:
+#     - http:
+#         paths:
+#           # TODO(task 10): four Prefix paths: /orders and /riders to the API Service,
+#           #   /ws to the WebSocket Service and / to the web Service, each with its port.
+#           #   One path looks like this:
+#           # - path: /orders
+#           #   pathType: Prefix
+#           #   backend:
+#           #     service:
+#           #       name: # the Service
+#           #       port:
+#           #         number: # the Service's port

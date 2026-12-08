@@ -1,0 +1,10 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "TODO(task 12): one statement per resource: receive and delete on the queue, get on uploads/*, put on outputs/*, get and put on status/* (task 14 adds sqs:ChangeMessageVisibility)",
+      "Resource": "TODO(task 12)"
+    }
+  ]
+}

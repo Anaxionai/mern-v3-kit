@@ -1,0 +1,8 @@
+# The TiffinTrack chart (task 24). Its templates are your k8s/*.yaml files, copied into
+# templates/ (not secret.yaml.example), with fixed values replaced by references to values.yaml.
+apiVersion: v2
+name: tiffintrack
+description: TiffinTrack, live delivery tracking, on Kubernetes
+type: application
+version: 0.1.0
+appVersion: "0.3.0"

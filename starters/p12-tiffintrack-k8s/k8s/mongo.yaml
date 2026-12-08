@@ -1,0 +1,40 @@
+# MongoDB for TiffinTrack: a one-member replica set (change streams need one), no password.
+# Week 1: a Deployment, started once by hand with rs.initiate (task 9, step 6).
+# Fill in every TODO(task 9), then: kubectl apply -f k8s/
+# TODO(task 20): turn the Deployment into a StatefulSet with its own volume, as the TODOs below say.
+apiVersion: apps/v1
+kind: Deployment # TODO(task 20): StatefulSet
+metadata:
+  name: mongo
+spec:
+  # TODO(task 20): serviceName: the headless Service below, which names the pod mongo-0.
+  replicas: 1
+  selector:
+    matchLabels: # TODO(task 9): the label that picks this pod (app: mongo)
+  template:
+    metadata:
+      labels: # TODO(task 9): the same label
+    spec:
+      containers:
+        - name: mongo
+          image: # TODO(task 9): the mongo 8.0 tag in the kit's VERSIONS.md
+          args: # TODO(task 9): run as replica set rs0 and accept connections from other pods
+          # TODO(task 20): one more arg that keeps MongoDB's cache small (0.25 GB).
+          ports:
+            - containerPort: # TODO(task 9): the port MongoDB listens on
+          # TODO(task 20): an exec startupProbe that runs mongosh --quiet --eval with the text of
+          #   the lab's MongoDB health check (kit cloudlab/docker-compose.yml), every 10 s,
+          #   timeout 20 s, 30 failures; and volumeMounts: the volume data at /data/db.
+          # TODO(task 22): resources: CPU and memory requests and limits.
+  # TODO(task 20): volumeClaimTemplates: one claim named data, 1Gi, ReadWriteOnce.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+spec:
+  # TODO(task 20): clusterIP: None, which makes this Service headless.
+  selector: # TODO(task 9): the MongoDB pod's label
+  ports:
+    - port: # TODO(task 9): the port other pods call
+      targetPort: # TODO(task 9): the container's port

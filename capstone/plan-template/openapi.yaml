@@ -1,0 +1,350 @@
+# OpenAPI skeleton for your capstone API contract (CP1, "Write the API contract in OpenAPI").
+# 1. Copy this file to capstone/openapi.yaml.
+# 2. Change the title, the description and the licence. Keep the sign-up, login, refresh, logout and me paths from RailSeat (P5);
+#    their bodies match RailSeat's (add fields, such as a name, only if your product needs them).
+# 3. Replace the example "items" resource with your own: one path for each story that needs the server.
+#    Fields are snake_case, ids are strings, money is a whole number of paise, errors return { "error": "..." }.
+#    Invalid input is 400 (never 422), as in your RailSeat API.
+# 4. Check it from your task folder:
+#      npx --yes @redocly/cli lint capstone/openapi.yaml
+#    It must print "Your API description is valid". One warning about the localhost server URL is expected.
+openapi: 3.1.0
+info:
+  title: Your product API
+  version: 0.1.0
+  description: Replace this line with one sentence about what your API does.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:3000
+    description: The API running on your laptop
+security:
+  - bearerAuth: []
+tags:
+  - name: auth
+    description: Sign-up, login and tokens, reused from RailSeat (P5)
+  - name: items
+    description: The example resource. Replace it with your own.
+paths:
+  /auth/signup:
+    post:
+      tags: [auth]
+      operationId: signUp
+      summary: Create an account (S01)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpIn'
+      responses:
+        '201':
+          description: The account was created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: logIn
+      summary: Log in and get an access token (S01)
+      description: Also sets the refresh_token cookie (httpOnly, SameSite=Lax, path /auth).
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginIn'
+      responses:
+        '200':
+          description: Signed in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenOut'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+  /auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refresh
+      summary: Swap the refresh cookie for a new access token (S01)
+      security:
+        - refreshCookie: []
+      responses:
+        '200':
+          description: A new access token; the refresh cookie is rotated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenOut'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logOut
+      summary: Log out and clear the refresh cookie (S01)
+      security:
+        - refreshCookie: []
+      responses:
+        '204':
+          description: Logged out
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+  /auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: Show the signed-in user (S01)
+      responses:
+        '200':
+          description: The signed-in user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+  /items:
+    get:
+      tags: [items]
+      operationId: listItems
+      summary: List my items, newest first (S02)
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: One page of items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemPage'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+    post:
+      tags: [items]
+      operationId: createItem
+      summary: Add an item (S03)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ItemIn'
+      responses:
+        '201':
+          description: The item was added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemOut'
+        '400':
+          $ref: '#/components/responses/Invalid'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /items/{item_id}:
+    parameters:
+      - name: item_id
+        in: path
+        required: true
+        description: The item's id, a 24-character hex string
+        schema:
+          $ref: '#/components/schemas/Id'
+    get:
+      tags: [items]
+      operationId: getItem
+      summary: Show one of my items (S04)
+      responses:
+        '200':
+          description: The item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemOut'
+        '401':
+          $ref: '#/components/responses/Unauthorised'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: refresh_token
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: How many items to return
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: The next_cursor value from the previous page; leave it out for the first page
+      schema:
+        type: string
+  schemas:
+    Id:
+      type: string
+      description: A MongoDB ObjectId as a 24-character hex string
+      pattern: '^[0-9a-f]{24}$'
+    SignUpIn:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 12
+    LoginIn:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    TokenOut:
+      type: object
+      description: What RailSeat's login and refresh return (P5)
+      required: [access_token, token_type, user]
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          enum: [bearer]
+        user:
+          $ref: '#/components/schemas/UserOut'
+    UserOut:
+      type: object
+      required: [id, email, role]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          description: Replace these with your product's roles
+          enum: [member, admin]
+    ItemIn:
+      type: object
+      required: [name, price_paise]
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        price_paise:
+          type: integer
+          minimum: 0
+          description: Money is always a whole number of paise
+    ItemOut:
+      type: object
+      required: [id, owner_id, name, price_paise, created_at]
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        owner_id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+        price_paise:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+    ItemPage:
+      type: object
+      required: [items, next_cursor]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ItemOut'
+        next_cursor:
+          type: [string, 'null']
+          description: Pass it as cursor to get the next page; null on the last page
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+          description: A short message a person can read
+        issues:
+          type: array
+          description: Only on 400, one entry for each field that is not valid
+          items:
+            type: object
+            required: [path, message]
+            properties:
+              path:
+                type: string
+              message:
+                type: string
+  responses:
+    Invalid:
+      description: The body or the parameters are not valid (400, with issues)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorised:
+      description: Not signed in, or the token has expired
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Signed in, but this role or user may not do this
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: No such item, or it belongs to someone else
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: The request clashes with data that already exists, such as an email already in use
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

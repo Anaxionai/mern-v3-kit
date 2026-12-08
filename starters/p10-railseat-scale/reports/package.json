@@ -1,0 +1,20 @@
+{
+  "name": "railseat-reports",
+  "version": "1.0.0",
+  "description": "RailSeat's nightly copy into PostgreSQL and its report SQL.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "load": "node --env-file-if-exists=.env load.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mongodb": "^7.9.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "@types/pg": "^8.23.1",
+    "typescript": "~6.0.3"
+  }
+}

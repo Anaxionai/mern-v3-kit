@@ -1,0 +1,44 @@
+{
+  "name": "tiffintrack",
+  "version": "1.0.0",
+  "description": "TiffinTrack: live delivery tracking with WebSockets, Redis pub/sub and MongoDB.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "node --env-file-if-exists=.env --watch api/src/server.ts",
+    "ws": "node --env-file-if-exists=.env --watch ws/src/server.ts",
+    "sim": "node simulator/sim.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "8.0.38",
+      "preferGlobalPath": true
+    }
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "ioredis": "^6.1.0",
+    "mongoose": "^9.13.1",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.10",
+    "@types/supertest": "^7.2.1",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.15.0",
+    "mongodb-memory-server": "^11.4.0",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

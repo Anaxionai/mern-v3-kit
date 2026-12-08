@@ -1,0 +1,11 @@
+# Kept out of the API, WebSocket server and simulator images, which build from tiffintrack/.
+node_modules
+**/node_modules
+.env
+web
+k8s
+helm
+observability
+scripts
+tests
+docs

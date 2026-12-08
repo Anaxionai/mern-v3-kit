@@ -1,0 +1,13 @@
+{
+  "CORSRules": [
+    {
+      "AllowedOrigins": [
+        "TODO(task 10): the web app's two origins (ports 5173 and 4200)"
+      ],
+      "AllowedMethods": [
+        "TODO(task 10): the one method the browser uses to upload"
+      ],
+      "AllowedHeaders": ["TODO(task 10): any header"]
+    }
+  ]
+}

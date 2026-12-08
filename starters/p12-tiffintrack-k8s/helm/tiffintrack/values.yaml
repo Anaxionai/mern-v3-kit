@@ -1,0 +1,11 @@
+# Settings for the tiffintrack chart (task 24). A template reads one as .Values.<name>, for
+# example .Values.api.image.tag. Helm also reads these comments: never type two curly
+# braces in a row here.
+#
+# TODO(task 24): add, with the values your k8s/ files use today:
+#   - api: image.tag, replicas (2) and resources (requests and limits)
+#   - the same image.tag and resources for watcher, ws, sim, web, mongo and redis
+#   - the autoscaler's minReplicas and maxReplicas for ws
+#   - config.logLevel
+#   - secretName: tiffintrack-secrets
+# Never put a password here: the chart only names the Secret you created with kubectl.
