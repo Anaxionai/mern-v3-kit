@@ -1,4 +1,4 @@
-# MERN-V3 course kit: WSL 2 settings for a laptop with 8 GB of memory.
+# Course kit: WSL 2 settings for a laptop with 8 GB of memory.
 #
 # Copy this file to your Windows user folder as .wslconfig. In Git Bash:
 #     cp ~/mern-v3-kit/setup/wslconfig.example ~/.wslconfig

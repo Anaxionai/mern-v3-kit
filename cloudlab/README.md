@@ -255,7 +255,7 @@ Commands with no such path need nothing extra, for example `docker compose --pro
 ## Troubleshooting
 
 - **`port is already allocated`** or **`address already in use`**: another program uses that port. Find it with `docker ps --format "table {{.Names}}\t{{.Ports}}"`.
-  - **27017**: a MongoDB installed on Windows. Stop the `MongoDB` service in the Windows Services app (or ask your mentor). It can also be the MERN-ESS kit's lab (`cloudlab-mongo-1`): stop it in `~/mern-ess-kit/cloudlab` with `docker compose --profile mongo down`.
+  - **27017**: a MongoDB installed on Windows. Stop the `MongoDB` service in the Windows Services app (or ask your mentor). It can also be the Essentials kit's lab (`cloudlab-mongo-1`): stop it in that kit's `cloudlab/` folder (such as `~/mern-ess-kit/cloudlab` or `~/mean-ess-kit/cloudlab`) with `docker compose --profile mongo down`.
   - **6379**: a Redis from your own project's Compose file (P7, P9): run `docker compose down` in that project's folder.
   - **5432**: a PostgreSQL installed on Windows: stop it in the Windows Services app.
   - **8474**: Shortly's own Toxiproxy (P13).

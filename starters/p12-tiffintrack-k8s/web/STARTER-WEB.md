@@ -11,8 +11,9 @@ These files go into your own `tiffintrack/web/` with the rest of the add-on.
   k3d image import tiffintrack-web:0.1.0 -c mern
   ```
 
-  Built from `web/` alone (`docker build ... web`), Vite stops with
-  `Cannot find module '../../ws/src/client.ts'`.
+  Built from `web/` alone (`docker build ... web`), it stops at the first `COPY` with
+  `"/web/package.json": not found`. If the client is not copied in, `npm run build`
+  stops with `Cannot find module '../../ws/src/client.ts'`.
 - `web/Dockerfile.dockerignore`: what that build may copy (only `web/` and the
   client). The brief builds from `tiffintrack/` with `-f web/Dockerfile`, so Docker reads
   this file and ignores every other `.dockerignore`. `web/.dockerignore` (with

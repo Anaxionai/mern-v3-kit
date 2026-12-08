@@ -1,4 +1,4 @@
-# MERN-V3 cloud lab: local stand-ins for the databases and clouds the course uses.
+# The course's cloud lab: local stand-ins for the databases and clouds the course uses.
 #
 # Run these in Git Bash, in this folder (~/mern-v3-kit/cloudlab).
 # Start one profile (wait until every service is healthy):

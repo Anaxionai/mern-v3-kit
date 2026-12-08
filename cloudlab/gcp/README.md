@@ -119,7 +119,7 @@ curl -X PUT -H "Content-Type: video/mp4" --data-binary @my-video.mp4 "PASTE-THE-
 - The script prints a warning that the `credentials` option is deprecated. It is harmless here. On real Google Cloud your app signs with its own service account instead of a key file.
 - The URL starts with `http://localhost:4443/mern-lab-bucket/`. The emulator matches signed uploads only on the host `localhost:4443`; the cloud lab starts it with `-public-host localhost:4443` for this reason.
 - The emulator does not check the signature, the expiry or the content type. Real Google Cloud does.
-- The emulator answers browser CORS checks (`Access-Control-Allow-Origin: *`), so a web page on `localhost:5173` can upload with the URL.
+- The emulator answers browser CORS checks (`Access-Control-Allow-Origin: *`), so a web page on your web app's origin (such as `localhost:5173` or `localhost:4200`) can upload with the URL.
 
 ## Pub/Sub from Node.js
 

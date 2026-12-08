@@ -129,7 +129,7 @@ It does not say who won, so the replay does not spoil the end.
 
 ## Calling it from a web page
 
-Every answer has the header `Access-Control-Allow-Origin: *`, so any web page may read the feed: your app on its development server (such as `http://localhost:5173`) and your published page on `https://<username>.github.io`.
+Every answer has the header `Access-Control-Allow-Origin: *`, so any web page may read the feed: your app on its development server (such as `http://localhost:5173` or `http://localhost:4200`) and your published page on `https://<username>.github.io`.
 That is safe here, because the feed holds public match data and listens only on your own computer (`127.0.0.1`).
 Chrome asks a public page for permission before it reads a server on your computer. When it asks to let the site reach devices on your local network, choose **Allow**.
 The server answers Chrome's preflight request (`Access-Control-Request-Private-Network`) with `Access-Control-Allow-Private-Network: true`.

@@ -115,7 +115,7 @@ curl -X PUT -H "x-ms-blob-type: BlockBlob" --data-binary @hello.txt "PASTE-THE-S
 
 It answers `201 Created`. Without a SAS or a key, Azurite answers `403`, as Azure does.
 
-A web page on `localhost:5173` that uploads straight to Azurite also needs a CORS rule on the Blob service, set once from Node with `blobService.setProperties({ cors: [...] })`.
+A web page (your web app's origin, such as `localhost:5173` or `localhost:4200`) that uploads straight to Azurite also needs a CORS rule on the Blob service, set once from Node with `blobService.setProperties({ cors: [...] })`.
 
 ## From inside a container
 

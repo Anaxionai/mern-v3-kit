@@ -2,7 +2,7 @@
 
 Every week from week 5 to week 27 you join one 60-minute problem session with your cohort. You practise the problem types that technical interviews use, and you learn to talk about how fast your code is. It is a timetable session, not a portal task: nothing here is graded.
 
-You solve every problem in TypeScript, the language you use in the projects. Interviewers for MERN roles expect JavaScript or TypeScript.
+You solve every problem in TypeScript, the language you use in the projects. Interviewers for full-stack JavaScript roles expect JavaScript or TypeScript.
 
 ## How a session runs
 

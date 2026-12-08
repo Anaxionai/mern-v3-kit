@@ -8,7 +8,7 @@
 4. Reach for these when a question says "for each", "at least", "top two in each" or "running total".
 5. The database plans the work, but say the cost aloud anyway: grouping or sorting n rows costs about O(n log n).
 
-This week stays in SQL: interviewers for MERN roles still ask SQL questions, and you wrote PostgreSQL reports with CTEs and window functions in week 18 (P10).
+This week stays in SQL: interviewers for full-stack JavaScript roles still ask SQL questions, and you wrote PostgreSQL reports with CTEs and window functions in week 18 (P10).
 
 ## How the tests run your SQL
 

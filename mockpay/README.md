@@ -191,7 +191,7 @@ This is how your API can safely retry a request after a network error.
 | `currency` | string | yes | Must be `"INR"`. |
 | `receipt` | string | yes | Your own reference, 1 to 40 characters, for example the PNR. |
 | `notes` | object | no | Up to 15 key–value pairs. MockPay keeps them and gives them back. |
-| `return_url` | string | no | Where checkout sends the customer afterwards. Must start with `http://` or `https://`. |
+| `return_url` | string | no | Where checkout sends the customer afterwards: a page of your web app. Must start with `http://` or `https://`. The examples use port 5173; use your web app's own origin (such as `http://localhost:4200`). |
 
 ```bash
 curl -s -X POST http://localhost:9090/v1/orders \
